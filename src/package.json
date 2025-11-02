@@ -1,0 +1,26 @@
+{
+  "name": "feastia-food-ordering",
+  "version": "1.0.0",
+  "description": "Beautiful food ordering website for Indian cuisine",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server -p 3000 -o",
+    "dev": "http-server -p 3000 -o -c-1",
+    "build": "echo 'No build process needed for static site'",
+    "serve": "python -m http.server 3000"
+  },
+  "keywords": [
+    "food-ordering",
+    "indian-cuisine",
+    "restaurant",
+    "web-app"
+  ],
+  "author": "Feastia",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}

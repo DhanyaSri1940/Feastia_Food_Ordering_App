@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feastia - Food Ordering App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-utensils"></i>
+                <span>Feastia</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active">Home</a>
+                <a href="#menu" class="nav-link">Menu</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button class="cart-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count" id="cartCount">0</span>
+                </button>
+                <button class="admin-btn" id="adminBtn">
+                    <i class="fas fa-user-shield"></i>
+                    Admin
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Delicious Indian Cuisine</h1>
+            <p class="hero-subtitle">Experience authentic flavors from North to South India</p>
+            <button class="cta-btn" onclick="scrollToMenu()">
+                <i class="fas fa-utensils"></i>
+                Order Now
+            </button>
+        </div>
+        <div class="hero-image">
+            <div class="food-illustration">
+                <i class="fas fa-utensils"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section">
+        <div class="container">
+            <h2 class="section-title">Our Menu</h2>
+            <div class="menu-categories">
+                <button class="category-btn active" data-category="south-indian">
+                    <i class="fas fa-leaf"></i>
+                    South Indian
+                </button>
+                <button class="category-btn" data-category="north-indian">
+                    <i class="fas fa-fire"></i>
+                    North Indian
+                </button>
+                <button class="category-btn" data-category="dessert">
+                    <i class="fas fa-ice-cream"></i>
+                    Desserts
+                </button>
+            </div>
+
+            <!-- South Indian Menu -->
+            <div class="menu-grid" id="south-indian-menu">
+                <div class="menu-item" data-item="idli" data-price="50">
+                    <div class="item-image">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="item-info">
+                        <h3>Idli</h3>
+                        <p>Soft steamed rice cakes</p>
+                        <div class="item-price">₹50</div>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="menu-item" data-item="masala-dosa" data-price="120">
+                    <div class="item-image">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="item-info">
+                        <h3>Masala Dosa</h3>
+                        <p>Crispy crepe with spiced potato</p>
+                        <div class="item-price">₹120</div>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="menu-item" data-item="bisi-bele-bath" data-price="100">
+                    <div class="item-image">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="item-info">
+                        <h3>Bisi Bele Bath</h3>
+                        <p>Spicy rice and lentil dish</p>
+                        <div class="item-price">₹100</div>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="menu-item" data-item="pongal" data-price="60">
+                    <div class="item-image">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="item-info">
+                        <h3>Pongal</h3>
+                        <p>Savory rice and lentil porridge</p>
+                        <div class="item-price">₹60</div>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="menu-item" data-item="vada" data-price="55">
+                    <div class="item-image">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="item-info">
+                        <h3>Vada</h3>
+                        <p>Deep-fried lentil fritters</p>
+                        <div class="item-price">₹55</div>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="menu-item" data-item="upma" data-price="65">
+                    <div class="item-image">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="item-info">
+                        <h3>Upma</h3>
+                        <p>Semolina porridge with vegetables</p>
+                        <div class="item-price">₹65</div>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- North Indian Menu -->
+            <div class="menu-grid hidden" id="north-indian-menu">
+                <div class="menu-item" data-item="naan" data-price="90">
+                    <div class="item-image">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="item-info">
+                        <h3>Naan</h3>
+                        <p>Soft leavened flatbread</p>
+                        <div class="item-price">₹90</div>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="menu-item" data-item="roti" data-price="70">
+                    <div class="item-image">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="item-info">
+                        <h3>Roti</h3>
+                        <p>Whole wheat flatbread</p>
+                        <div class="item-price">₹70</div>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="menu-item" data-item="paneer-butter-masala" data-price="150">
+                    <div class="item-image">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="item-info">
+                        <h3>Paneer Butter Masala</h3>
+                        <p>Cottage cheese in rich tomato gravy</p>
+                        <div class="item-price">₹150</div>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="menu-item" data-item="chole-bhature" data-price="180">
+                    <div class="item-image">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="item-info">
+                        <h3>Chole Bhature</h3>
+                        <p>Chickpea curry with fried bread</p>
+                        <div class="item-price">₹180</div>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="menu-item" data-item="dal-makhani" data-price="170">
+                    <div class="item-image">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="item-info">
+                        <h3>Dal Makhani</h3>
+                        <p>Rich black lentil curry</p>
+                        <div class="item-price">₹170</div>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="menu-item" data-item="aloo-paratha" data-price="95">
+                    <div class="item-image">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="item-info">
+                        <h3>Aloo Paratha</h3>
+                        <p>Stuffed potato flatbread</p>
+                        <div class="item-price">₹95</div>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dessert Menu -->
+            <div class="menu-grid hidden" id="dessert-menu">
+                <div class="menu-item" data-item="sweet-lassi" data-price="45">
+                    <div class="item-image">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="item-info">
+                        <h3>Sweet Lassi</h3>
+                        <p>Sweet yogurt drink</p>
+                        <div class="item-price">₹45</div>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="menu-item" data-item="salted-lassi" data-price="50">
+                    <div class="item-image">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="item-info">
+                        <h3>Salted Lassi</h3>
+                        <p>Savory yogurt drink</p>
+                        <div class="item-price">₹50</div>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="menu-item" data-item="mango-lassi" data-price="60">
+                    <div class="item-image">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="item-info">
+                        <h3>Mango Lassi</h3>
+                        <p>Mango flavored yogurt drink</p>
+                        <div class="item-price">₹60</div>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="menu-item" data-item="cold-coffee" data-price="70">
+                    <div class="item-image">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="item-info">
+                        <h3>Cold Coffee</h3>
+                        <p>Iced coffee with milk</p>
+                        <div class="item-price">₹70</div>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+
+                <div class="menu-item" data-item="gulab-jamun" data-price="75">
+                    <div class="item-image">
+                        <i class="fas fa-circle"></i>
+                    </div>
+                    <div class="item-info">
+                        <h3>Gulab Jamun</h3>
+                        <p>Sweet milk dumplings in syrup</p>
+                        <div class="item-price">₹75</div>
+                    </div>
+                    <button class="add-to-cart-btn">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Your Order</h2>
+                <button class="close-btn" id="closeCart">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="cart-items" id="cartItems">
+                    <!-- Cart items will be populated here -->
+                </div>
+                <div class="cart-summary">
+                    <div class="summary-row">
+                        <span>Subtotal:</span>
+                        <span id="subtotal">₹0</span>
+                    </div>
+                    <div class="summary-row discount-row">
+                        <span>Discount (5%):</span>
+                        <span id="discount">-₹0</span>
+                    </div>
+                    <div class="summary-row total-row">
+                        <span>Total:</span>
+                        <span id="total">₹0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="clearCart">Clear Cart</button>
+                <button class="btn-primary" id="checkoutBtn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Checkout</h2>
+                <button class="close-btn" id="closeCheckout">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="checkoutForm">
+                    <div class="form-group">
+                        <label for="customerName">Your Name</label>
+                        <input type="text" id="customerName" name="customerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Delivery Address</label>
+                        <textarea id="address" name="address" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <div class="payment-options">
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="upi" checked>
+                                <span><i class="fas fa-mobile-alt"></i> UPI</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="payment" value="cod">
+                                <span><i class="fas fa-money-bill-wave"></i> Cash on Delivery</span>
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelCheckout">Cancel</button>
+                <button class="btn-primary" id="placeOrderBtn">Place Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Modal -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Admin Login</h2>
+                <button class="close-btn" id="closeAdmin">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="adminForm">
+                    <div class="form-group">
+                        <label for="adminUsername">Username</label>
+                        <input type="text" id="adminUsername" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">Password</label>
+                        <input type="password" id="adminPassword" name="password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div class="modal" id="orderConfirmModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Order Confirmed!</h2>
+            </div>
+            <div class="modal-body">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <p>Thank you for your order! We'll prepare it fresh for you.</p>
+                <div class="order-details" id="orderDetails">
+                    <!-- Order details will be populated here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-primary" id="closeOrderConfirm">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Feastia</h3>
+                    <p>Authentic Indian cuisine delivered fresh to your doorstep.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                    <p><i class="fas fa-envelope"></i> info@feastia.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Feastia. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
